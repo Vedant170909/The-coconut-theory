@@ -1,0 +1,247 @@
+/* ============================================================================
+   Chapter 2 — What If Newton Sat Under a Coconut Tree?
+   Hand-drawn animated storybook styling
+   ============================================================================ */
+
+.ch2-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.ch2-header .chapter-title {
+  margin-bottom: 0;
+}
+
+.ch2-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ch2-storybook {
+  position: relative;
+  padding: 14px 16px 16px;
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.72), rgba(250, 248, 242, 0.92)),
+    repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(0, 112, 255, 0.055) 32px);
+}
+
+.ch2-stage-wrap {
+  width: 100%;
+  aspect-ratio: 1000 / 485;
+  position: relative;
+  border: 2px dashed rgba(17, 17, 17, 0.18);
+  border-radius: 12px;
+  background: #fdfcf7;
+  overflow: hidden;
+}
+
+.ch2-stage-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* SVG Story Element Transitions */
+#s2-apple-tree,
+#s2-coconut-tree,
+#s2-eraser-cloud,
+#s2-newton-group,
+#s2-bonk,
+#s2-stars,
+#s2-speech,
+#s2-book-group,
+#s2-falling-coconut,
+#s2-second-coconut,
+#s2-word-apple,
+#s2-word-coconut,
+#s2-focus-ring {
+  transition: opacity 0.45s ease, transform 0.65s var(--ease-sketch);
+}
+
+#s2-newton-body {
+  transform-origin: 430px 412px;
+  transition: transform 0.75s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+#s2-newton-wig {
+  transform-origin: 430px 312px;
+  transition: transform 0.25s var(--ease-bounce);
+}
+
+#s2-newton-arm-rub {
+  transform-origin: 448px 344px;
+  transition: transform 0.35s ease, opacity 0.25s ease;
+}
+
+#s2-book-cover {
+  transform-origin: 735px 380px;
+  transition: transform 0.85s var(--ease-sketch);
+}
+
+#s2-stars.is-spinning {
+  transform-origin: 428px 286px;
+  animation: orbitStars 1.8s linear infinite;
+}
+
+@keyframes orbitStars {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.06); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.s2-fronds {
+  transform-origin: 295px 150px;
+  animation: palmSway 6s ease-in-out infinite;
+}
+
+.s2-focus-pulse {
+  animation: focusDash 2.4s linear infinite;
+}
+
+@keyframes focusDash {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -40; }
+}
+
+/* Caption & Beat Dots */
+.ch2-caption-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1.8px dashed rgba(17, 17, 17, 0.16);
+  flex-wrap: wrap;
+}
+
+.ch2-beats {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.beat-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s var(--ease-bounce), background-color 0.2s ease;
+}
+
+.beat-dot:hover {
+  background: var(--yellow-soft);
+  transform: scale(1.12);
+}
+
+.beat-dot.is-current {
+  background: var(--orange);
+  color: #fff;
+  transform: scale(1.16);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.beat-dot.is-done {
+  background: var(--yellow);
+}
+
+.ch2-caption {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  flex: 1;
+}
+
+/* Final Dramatic Handwritten Question Reveal */
+.ch2-question-overlay {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(14px);
+  transition: max-height 0.5s var(--ease-sketch), opacity 0.45s ease, transform 0.5s var(--ease-bounce);
+  pointer-events: none;
+}
+
+.ch2-question-overlay.is-visible {
+  max-height: 220px;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  overflow: visible;
+}
+
+.ch2-question-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-sketch);
+  padding: 14px 28px 12px;
+  box-shadow: var(--shadow-ink-md);
+  cursor: pointer;
+  transform: rotate(-1deg);
+  transition: transform 0.24s var(--ease-bounce), box-shadow 0.24s ease, background-color 0.2s ease;
+}
+
+.ch2-question-btn:hover {
+  transform: rotate(0.6deg) translate(-2px, -4px) scale(1.03);
+  box-shadow: 8px 9px 0 var(--ink);
+  background: #ffea66;
+}
+
+.ch2-question-btn:focus-visible {
+  outline: 3.5px dashed var(--blue);
+  outline-offset: 4px;
+}
+
+.ch2-q-label {
+  font-family: var(--font-hand);
+  font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.ch2-q-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ch2-q-cta svg {
+  width: 34px;
+  height: 16px;
+}
+
+@media (max-width: 720px) {
+  .ch2-stage-wrap {
+    aspect-ratio: 1000 / 560;
+  }
+
+  .ch2-storybook {
+    padding: 10px;
+  }
+}

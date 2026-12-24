@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE COCONUT TREE — An Interactive Exploration of Gravity</title>
+  <meta name="description" content="An illustrated, multi-page interactive science journal exploring gravity through an alternate history: what if Newton had sat under a coconut tree instead of an apple tree?" />
+
+  <!-- Editorial Science-Journal Typography (with graceful system fallbacks offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/chapter1.css" />
+  <link rel="stylesheet" href="css/chapter2.css" />
+  <link rel="stylesheet" href="css/chapter3.css" />
+  <link rel="stylesheet" href="css/chapter4.css" />
+  <link rel="stylesheet" href="css/chapter5.css" />
+  <link rel="stylesheet" href="css/chapter6.css" />
+</head>
+<body class="theme-paper">
+  <!-- Subtle archival paper grain -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       Subtle Floating Journal Chrome & Chapter Progress Ribbon
+       ======================================================================== -->
+  <header class="journal-chrome" aria-label="Journal navigation">
+    <button type="button" class="journal-brand" id="journal-brand" data-goto="page-1" aria-label="Return to cover: The Coconut Tree">
+      <svg class="journal-brand-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M14 5c2-2 5-3 6-2-1 2-3 3-5 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="14" cy="16" rx="9" ry="10" fill="#ffe135" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="11" cy="13" r="1.4" fill="currentColor"/>
+        <circle cx="17" cy="13" r="1.4" fill="currentColor"/>
+        <circle cx="14" cy="17.2" r="1.5" fill="currentColor"/>
+      </svg>
+      <span class="journal-brand-text">Field Journal No. 01</span>
+    </button>
+
+    <nav class="chapter-progress" aria-label="Chapters">
+      <div class="progress-connector" id="progress-connector"></div>
+      <span class="progress-label" id="progress-label">The Coconut Tree</span>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       Creative Page-Turn Transition Curtain
+       ======================================================================== -->
+  <div class="chapter-transition" id="chapter-transition" aria-hidden="true">
+    <div class="transition-sheet">
+      <div class="transition-stamp">
+        <svg class="transition-coconut" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <ellipse cx="24" cy="25" rx="15" ry="17" fill="#ffffff" stroke="currentColor" stroke-width="3.2"/>
+          <path d="M15 21c3 8 6 12 9 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+          <circle cx="19" cy="20" r="2.2" fill="currentColor"/>
+          <circle cx="29" cy="20" r="2.2" fill="currentColor"/>
+          <circle cx="24" cy="27" r="2.4" fill="currentColor"/>
+          <path d="M24 8c3-4 8-5 10-3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <div class="transition-numeral" id="transition-numeral">CHAPTER I</div>
+        <div class="transition-title" id="transition-title">The Coconut Tree</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Continuous Multi-Chapter Illustrated Story Stage
+       ======================================================================== -->
+  <main class="journal-stage" id="journal-stage">
+
+    <!-- ====================================================================
+         PAGE 1 — THE COCONUT TREE
+         ==================================================================== -->
+    <section class="chapter ch1 is-active" id="page-1" aria-labelledby="ch1-heading">
+      <div class="chapter-inner ch1-layout">
+        <div class="ch1-copy">
+          <div class="chapter-tag">
+            <span class="tag-dot" aria-hidden="true"></span>
+            <span>Illustrated Science Journal · Ch. I</span>
+          </div>
+
+          <h1 class="ch1-title" id="ch1-heading">
+            THE<br />
+            <span class="ch1-title-accent">COCONUT</span><br />
+            TREE
+          </h1>
+
+          <p class="ch1-subtitle">A QUESTION OF GRAVITY</p>
+
+          <p class="ch1-lead">
+            History says an <em>apple</em> started it all. What if physics had begun
+            with something a little heavier — and a lot louder?
+          </p>
+
+          <div class="ch1-marginalia">
+            <svg viewBox="0 0 36 24" fill="none" aria-hidden="true">
+              <path d="M2 18c8-12 20-12 29-3" stroke="#0070ff" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="3 3"/>
+              <path d="M25 14l7 1.8-2.2-6.8" stroke="#0070ff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="hand-note">Watch the right page… wait two seconds.</span>
+          </div>
+
+          <div class="ch1-subtle-actions">
+            <button type="button" class="ch1-replay-link" id="ch1-replay-btn" aria-label="Replay the falling coconut animation">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 12a8 8 0 1 1 2.3 5.7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                <path d="M4 7v5h5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>drop coconut again</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ch1-art-wrap" id="ch1-art-wrap">
+          <!-- Hand-drawn Coconut Tree injected cleanly by svg-art.js -->
+          <div class="ch1-tree-stage" id="ch1-tree-stage"></div>
+
+          <!-- Interactive Coconut Button (The coconut ITSELF is the nav trigger!) -->
+          <button type="button" class="ch1-coconut-btn" id="ch1-coconut-btn"
+                  aria-label="Lift the coconut to begin chapter two">
+            <svg class="ch1-coconut-svg" viewBox="0 0 70 74" fill="none" aria-hidden="true">
+              <ellipse class="coco-halo" cx="35" cy="39" rx="28" ry="30" fill="#ffe135" opacity="0.35"/>
+              <path d="M35 12c2-5 6-8 9-7" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+              <ellipse cx="35" cy="40" rx="20" ry="22" fill="#8b5a2b" stroke="#111111" stroke-width="3"/>
+              <!-- Organic sketch hatching inside coconut -->
+              <path d="M22 30c-2 8-1 17 4 24" stroke="#111111" stroke-width="1.8" stroke-linecap="round" opacity="0.38"/>
+              <path d="M45 27c3 8 3 17-1 25" stroke="#111111" stroke-width="1.6" stroke-linecap="round" opacity="0.28"/>
+              <path d="M25 27c4-4 10-5 15-3" stroke="#fff3c4" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/>
+              <!-- Classic three coconut eyes -->
+              <circle cx="29" cy="35" r="2.6" fill="#111111"/>
+              <circle cx="41" cy="35" r="2.6" fill="#111111"/>
+              <circle cx="35" cy="44" r="2.9" fill="#111111"/>
+              <!-- Bright marker doodle highlight dot -->
+              <circle cx="27" cy="27" r="2.1" fill="#ffe135"/>
+            </svg>
+            <span class="ch1-lift-badge" aria-hidden="true">↑ lift me</span>
+          </button>
+
+          <!-- Handwritten prompt tracking the coconut -->
+          <div class="ch1-prompt" id="ch1-prompt" aria-hidden="true">
+            <svg class="ch1-prompt-arrow" id="ch1-prompt-arrow" viewBox="0 0 92 58" fill="none">
+              <path d="M6 12 C 30 6, 56 18, 82 46" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 5"/>
+              <path d="M70 46 L84 48 L81 34" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="ch1-prompt-text">
+              <span class="hl">Lift the coconut</span><br />to find out.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ch1-footnote">
+        <span>Use ← / → keys or the journal dots anytime to explore all 6 chapters.</span>
+        <span>01 / 06</span>
+      </footer>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 2 — WHAT IF NEWTON SAT UNDER A COCONUT TREE?
+         ==================================================================== -->
+    <section class="chapter ch2" id="page-2" aria-labelledby="ch2-heading">
+      <div class="chapter-inner">
+        <div class="ch2-header">
+          <div>
+            <div class="chapter-tag">
+              <span class="tag-dot" style="background: var(--orange);" aria-hidden="true"></span>
+              <span>Ch. II · An Alternate History</span>
+            </div>
+            <h2 class="chapter-title" id="ch2-heading">
+              What If Newton Sat Under a <span class="hl">Coconut Tree</span>?
+            </h2>
+          </div>
+
+          <div class="ch2-controls" aria-label="Story animation controls">
+            <button type="button" class="ink-btn" id="ch2-replay-btn">
+              <span>↺ Replay Story</span>
+            </button>
+            <button type="button" class="ink-btn ink-btn--ghost" id="ch2-skip-btn">
+              <span>Skip to End →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Storybook Stage -->
+        <figure class="ch2-storybook sketch-card">
+          <div class="ch2-stage-wrap" id="ch2-stage-wrap">
+            <!-- Rich articulated SVG scene injected by svg-art.js -->
+          </div>
+
+          <figcaption class="ch2-caption-bar">
+            <div class="ch2-beats" role="tablist" aria-label="Story scenes">
+              <button type="button" class="beat-dot" data-beat="0" aria-label="Scene 1: Apple tree">1</button>
+              <button type="button" class="beat-dot" data-beat="1" aria-label="Scene 2: Swap to coconut tree">2</button>
+              <button type="button" class="beat-dot" data-beat="2" aria-label="Scene 3: Newton sits down">3</button>
+              <button type="button" class="beat-dot" data-beat="3" aria-label="Scene 4: The bonk">4</button>
+              <button type="button" class="beat-dot" data-beat="4" aria-label="Scene 5: Newton lies down">5</button>
+              <button type="button" class="beat-dot" data-beat="5" aria-label="Scene 6: Book opens">6</button>
+              <button type="button" class="beat-dot" data-beat="6" aria-label="Scene 7: The big question">7</button>
+            </div>
+            <p class="ch2-caption hand-label" id="ch2-caption">
+              Scene 1 · Woolsthorpe Manor, 1666. An apple tree waits patiently…
+            </p>
+          </figcaption>
+
+          <!-- Final Reveal Question = Interactive transition to Ch. III -->
+          <div class="ch2-question-overlay" id="ch2-question-overlay">
+            <button type="button" class="ch2-question-btn" id="ch2-question-btn"
+                    aria-label="Why did this coconut fall? Click to explore what gravity is.">
+              <span class="ch2-q-label">WHY DID THIS COCONUT FALL?</span>
+              <span class="ch2-q-cta">
+                <span>Tap the question to investigate</span>
+                <svg viewBox="0 0 38 18" fill="none" aria-hidden="true">
+                  <path d="M2 9h31" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M26 3l8 6-8 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </figure>
+
+        <nav class="chapter-nav" aria-label="Chapter navigation">
+          <button type="button" class="doodle-nav doodle-nav--prev" data-goto="page-1">
+            <svg viewBox="0 0 46 24" fill="none" aria-hidden="true">
+              <path d="M44 12H5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M13 4L4 12l9 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>
+              <span class="nav-sub">Chapter I</span>
+              <span class="doodle-nav-pill">Back to the tree</span>
+            </span>
+          </button>
+
+          <button type="button" class="doodle-nav doodle-nav--next doodle-nav--green" data-goto="page-3">
+            <span>
+              <span class="nav-sub">Chapter III</span>
+              <span class="doodle-nav-pill">Test gravity yourself</span>
+            </span>
+            <svg viewBox="0 0 46 24" fill="none" aria-hidden="true">
+              <path d="M2 12h39" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M33 4l9 8-9 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 3 — WHAT IS GRAVITY?
+         ==================================================================== -->
+    <section class="chapter ch3" id="page-3" aria-labelledby="ch3-heading">
+      <div class="chapter-inner">
+        <div class="ch3-header">
+          <div class="chapter-tag">
+            <span class="tag-dot" style="background: var(--green);" aria-hidden="true"></span>
+            <span>Ch. III · The Concept Experiment</span>
+          </div>
+          <h2 class="chapter-title" id="ch3-heading">
+            What Is <span class="hl-green">Gravity</span>?
+          </h2>
+          <p class="ch3-intro">
+            Gravity is the invisible <strong>attractive interaction between any two objects with mass</strong>.
+            Flip the imaginary switch below to see what happens if Earth stopped pulling things downward!
+          </p>
+        </div>
+
+        <div class="ch3-grid">
+          <!-- Interactive Physics Chamber -->
+          <div class="ch3-chamber sketch-card">
+            <div class="ch3-chamber-bar">
+              <span class="ch3-status-pill is-on" id="ch3-status-pill">
+                <span class="status-led" aria-hidden="true"></span>
+                <span id="ch3-status-text">GRAVITY: ON · ↓ 9.81 m/s²</span>
+              </span>
+              <span class="ch3-drag-hint hand-label">psst… drag &amp; toss anything!</span>
+            </div>
+
+            <div class="ch3-arena" id="ch3-arena" aria-label="Interactive gravity simulation chamber">
+              <!-- Live Canvas draws ground, force arrows, human character & objects smoothly -->
+              <canvas id="ch3-canvas"></canvas>
+
+              <!-- Zero-G Warning Banner -->
+              <div class="ch3-zerog-banner" id="ch3-zerog-banner" aria-live="polite">
+                <span>⚠ GRAVITY DISABLED — SIMULATED ZERO-G</span>
+              </div>
+            </div>
+
+            <div class="ch3-arena-actions">
+              <button type="button" class="ink-btn" id="ch3-toss-btn">↑ Give a Little Push</button>
+              <button type="button" class="ink-btn ink-btn--ghost" id="ch3-reset-btn">↺ Reset Objects</button>
+              <span class="ch3-readout mono" id="ch3-live-note">Everything accelerates downward toward Earth’s centre.</span>
+            </div>
+          </div>
+
+          <!-- Right Panel: Hand-Drawn Gravity Switch & Field Notes -->
+          <aside class="ch3-sidebar">
+            <div class="ch3-switch-card sketch-card">
+              <div class="ch3-switch-title hand-note">Lab Thought Experiment</div>
+              <p class="ch3-switch-sub">Toggle simulated downward gravity:</p>
+
+              <button type="button" class="gravity-lever is-on" id="ch3-gravity-toggle"
+                      role="switch" aria-checked="true" aria-label="Toggle simulated gravity on or off">
+                <span class="lever-track">
+                  <span class="lever-label lever-label--on">GRAVITY ON</span>
+                  <span class="lever-label lever-label--off">ZERO-G</span>
+                  <span class="lever-knob" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M12 5v14M7 14l5 5 5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </span>
+              </button>
+
+              <p class="ch3-switch-caption" id="ch3-switch-caption">
+                <strong>ON:</strong> Earth pulls objects down; the floor pushes back up so you stay grounded.
+              </p>
+            </div>
+
+            <div class="ch3-notes-grid">
+              <article class="ch3-note-card">
+                <h3>1. Why objects fall</h3>
+                <p>Earth’s huge mass attracts everything nearby toward its centre — apples, coconuts, rain, and you.</p>
+              </article>
+
+              <article class="ch3-note-card">
+                <h3>2. Why you stay on the ground</h3>
+                <p>Gravity pulls you downward, while the solid ground pushes back upward with an equal <em>normal force</em>.</p>
+              </article>
+
+              <article class="ch3-note-card">
+                <h3>3. Everyday gravity</h3>
+                <p>It anchors our atmosphere and oceans, drives river flow and tides, and lets you walk instead of drifting off.</p>
+              </article>
+
+              <article class="sticky-note ch3-antigrav-note">
+                <strong>Wait — can we really turn gravity off?</strong>
+                <p>No! This switch is a thought experiment. Astronauts in orbit float because they are in continuous <em>free fall</em> around Earth — not because gravity stopped.</p>
+              </article>
+            </div>
+          </aside>
+        </div>
+
+        <nav class="chapter-nav" aria-label="Chapter navigation">
+          <button type="button" class="doodle-nav doodle-nav--prev" data-goto="page-2">
+            <svg viewBox="0 0 46 24" fill="none" aria-hidden="true">
+              <path d="M44 12H5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M13 4L4 12l9 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>
+              <span class="nav-sub">Chapter II</span>
+              <span class="doodle-nav-pill">Newton’s coconut</span>
+            </span>
+          </button>
+
+          <button type="button" class="doodle-nav doodle-nav--next doodle-nav--blue" data-goto="page-4">
+            <span>
+              <span class="nav-sub">Chapter IV</span>
+              <span class="doodle-nav-pill">Step onto the planetary scale</span>
+            </span>
+            <svg viewBox="0 0 46 24" fill="none" aria-hidden="true">
+              <path d="M2 12h39" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M33 4l9 8-9 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 4 — HOW MUCH WOULD YOU WEIGH ON ANOTHER PLANET?
+         ==================================================================== -->
+    <section class="chapter ch4" id="page-4" aria-labelledby="ch4-heading">
+      <div class="chapter-inner">
+        <div class="ch4-header">
+          <div class="chapter-tag">
+            <span class="tag-dot" style="background: var(--blue);" aria-hidden="true"></span>
+            <span>Ch. IV · Planetary Weight Lab</span>
+          </div>
+          <h2 class="chapter-title" id="ch4-heading">
+            How Much Would You <span class="hl">Weigh</span> on Another Planet?
+          </h2>
+          <p class="ch4-intro">
+            Pick a world and enter your mass. Watch how the <strong>scale reading changes</strong> — even though the amount of matter inside you stays completely identical!
+          </p>
+        </div>
+
+        <!-- Planet Selector Ribbon -->
+        <div class="ch4-planets" id="ch4-planet-picker" role="group" aria-label="Select a planet"></div>
+
+        <div class="ch4-grid">
+          <!-- Illustrated Weighing Machine Stage -->
+          <div class="ch4-stage sketch-card" id="ch4-stage">
+            <div class="ch4-stage-hud">
+              <span class="ch4-planet-badge" id="ch4-planet-badge">EARTH · g = 9.81 m/s²</span>
+              <span class="ch4-ratio-badge" id="ch4-ratio-badge">1.00× Earth gravity</span>
+            </div>
+
+            <div class="ch4-scene-wrap" id="ch4-scene-wrap">
+              <!-- Dynamic planetary backdrop + articulated human on weighing scale injected by svg-art.js -->
+            </div>
+
+            <!-- Bold Digital Scale Faceplate -->
+            <div class="ch4-digital-readout" aria-live="polite">
+              <div class="readout-col">
+                <span class="readout-label">WEIGHT FORCE (W = m × g)</span>
+                <span class="readout-big"><span id="ch4-weight-n">588.6</span> <small>N</small></span>
+              </div>
+              <div class="readout-divider" aria-hidden="true"></div>
+              <div class="readout-col">
+                <span class="readout-label">EARTH-CALIBRATED SCALE</span>
+                <span class="readout-med"><span id="ch4-weight-kgf">60.0</span> <small>kgf</small></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls & Mass vs Weight Rigorous Explanation -->
+          <div class="ch4-controls">
+            <div class="sketch-card ch4-input-card">
+              <label for="ch4-mass-input" class="hand-note ch4-input-label">Your Mass (in kilograms)</label>
+              <div class="ch4-input-row">
+                <input type="number" id="ch4-mass-input" min="1" max="500" step="0.5" value="60" aria-label="Enter your mass in kilograms" />
+                <span class="ch4-unit-tag">kg</span>
+              </div>
+              <input type="range" class="sketch-slider" id="ch4-mass-slider" min="1" max="200" step="1" value="60"
+                     style="--slider-accent: var(--blue); --slider-thumb: var(--yellow);"
+                     aria-label="Slide to adjust mass in kilograms" />
+
+              <div class="ch4-presets">
+                <button type="button" class="mini-stamp" data-mass="1.5">Coconut (1.5 kg)</button>
+                <button type="button" class="mini-stamp" data-mass="45">45 kg</button>
+                <button type="button" class="mini-stamp" data-mass="60">60 kg</button>
+                <button type="button" class="mini-stamp" data-mass="70">Newton (70 kg)</button>
+              </div>
+            </div>
+
+            <!-- Crucial Distinction: Mass vs Weight -->
+            <div class="ch4-mv-split">
+              <div class="mv-card mv-card--mass">
+                <span class="mv-eyebrow">CONSTANT EVERYWHERE</span>
+                <h3>Mass (m)</h3>
+                <div class="mv-val"><span id="ch4-mass-mirror">60</span> kg</div>
+                <p>The amount of matter in your body. Does <strong>not</strong> change when you travel to Mars or Jupiter.</p>
+              </div>
+              <div class="mv-card mv-card--weight">
+                <span class="mv-eyebrow">DEPENDS ON GRAVITY</span>
+                <h3>Weight (W)</h3>
+                <div class="mv-val"><span id="ch4-weight-mirror">588.6</span> N</div>
+                <p>The gravitational force pulling you down: <strong>W = m × g</strong>. Measured in <em>Newtons (N)</em>.</p>
+              </div>
+            </div>
+
+            <!-- Fun Benchmarks -->
+            <div class="ch4-fun-row">
+              <div class="ch4-fun-pill">
+                <span class="fun-k">Coconut Equivalent</span>
+                <span class="fun-v" id="ch4-coconut-eq">40.0 Earth coconuts</span>
+              </div>
+              <div class="ch4-fun-pill">
+                <span class="fun-k">Standing Jump Height</span>
+                <span class="fun-v" id="ch4-jump-height">0.50 m (vs 0.50 m Earth)</span>
+              </div>
+            </div>
+
+            <div class="sticky-note ch4-fact-note">
+              <strong id="ch4-fact-title">About Earth:</strong>
+              <span id="ch4-fact-text">Our reference gravity: 9.81 m/s² means every falling second adds ~35 km/h of speed (ignoring air drag).</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 8-Planet Bar Comparison -->
+        <div class="ch4-chart-card sketch-card">
+          <div class="ch4-chart-head">
+            <h3 class="hand-note">Your weight across the whole Solar System (click any bar!)</h3>
+            <span class="mono-small">Calculated from W = m × g using NASA surface / 1-bar gravity values</span>
+          </div>
+          <div class="ch4-bars" id="ch4-bars"></div>
+        </div>
+
+        <nav class="chapter-nav" aria-label="Chapter navigation">
+          <button type="button" class="doodle-nav doodle-nav--prev" data-goto="page-3">
+            <svg viewBox="0 0 46 24" fill="none" aria-hidden="true">
+              <path d="M44 12H5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M13 4L4 12l9 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>
+              <span class="nav-sub">Chapter III</span>
+              <span class="doodle-nav-pill">Back to gravity switch</span>
+            </span>
+          </button>
+
+          <button type="button" class="doodle-nav doodle-nav--next" data-goto="page-5">
+            <span>
+              <span class="nav-sub">Chapter V</span>
+              <span class="doodle-nav-pill">Explore planetary gravity</span>
+            </span>
+            <svg viewBox="0 0 46 24" fill="none" aria-hidden="true">
+              <path d="M2 12h39" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M33 4l9 8-9 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 5 — UNDERSTANDING PLANETARY GRAVITY (Chalkboard Space Spread)
+         ==================================================================== -->
+    <section class="chapter ch5" id="page-5" aria-labelledby="ch5-heading">
+      <div class="chapter-inner">
+        <div class="ch5-header">
+          <div class="chapter-tag ch5-tag">
+            <span class="tag-dot" style="background: var(--yellow);" aria-hidden="true"></span>
+            <span>Ch. V · Orbital Chalkboard</span>
+          </div>
+          <h2 class="chapter-title" id="ch5-heading">
+            Understanding <span class="hl">Planetary Gravity</span>
+          </h2>
+          <p class="ch5-intro">
+            Why does Saturn have <strong>95× Earth’s mass</strong> yet nearly the <strong>same surface gravity</strong>?
+            Gravity depends on <em>both</em> mass and distance from the centre!
+          </p>
+        </div>
+
+        <div class="ch5-planets" id="ch5-planet-picker" role="group" aria-label="Load planet preset"></div>
+
+        <div class="ch5-grid">
+          <!-- Interactive Chalkboard Space Canvas -->
+          <div class="ch5-space-card">
+            <div class="ch5-space-hud">
+              <span class="mono-chalk" id="ch5-planet-label">EARTH · M = 1.00 M⊕ · R = 1.00 R⊕</span>
+              <span class="mono-chalk ch5-click-hint">Click space to launch a coconut!</span>
+            </div>
+
+            <div class="ch5-canvas-wrap">
+              <canvas id="ch5-canvas" aria-label="Interactive planetary gravity and orbit simulation"></canvas>
+            </div>
+
+            <div class="ch5-canvas-bar">
+              <button type="button" class="ink-btn ink-btn--chalk" id="ch5-launch-btn">Launch Test Coconut</button>
+              <button type="button" class="ink-btn ink-btn--chalk" id="ch5-toggle-field" aria-pressed="true">Field Arrows: ON</button>
+              <button type="button" class="ink-btn ink-btn--chalk" id="ch5-toggle-paths" aria-pressed="true">Curved Paths: ON</button>
+              <button type="button" class="ink-btn ink-btn--chalk" id="ch5-clear-btn">Clear Trails</button>
+            </div>
+          </div>
+
+          <!-- Sandbox Sliders & Explanation -->
+          <aside class="ch5-sidebar">
+            <div class="ch5-control-panel">
+              <div class="ch5-formula-box">
+                <div class="ch5-formula-k">SURFACE GRAVITY FORMULA</div>
+                <div class="ch5-formula-eq">
+                  <span>g = </span>
+                  <span class="sym-g">G</span>
+                  <span> × </span>
+                  <span class="frac">
+                    <span class="num sym-m">M</span>
+                    <span class="den sym-r">R²</span>
+                  </span>
+                </div>
+                <div class="ch5-formula-out">
+                  <strong id="ch5-g-out">9.82 m/s²</strong>
+                  <span id="ch5-g-ratio">(1.00× Earth)</span>
+                </div>
+              </div>
+
+              <div class="ch5-slider-block">
+                <div class="slider-top">
+                  <label for="ch5-mass-slider"><span class="sym-m">Planet Mass (M)</span></label>
+                  <span class="mono-chalk" id="ch5-mass-val">1.00 M⊕</span>
+                </div>
+                <input type="range" class="sketch-slider" id="ch5-mass-slider"
+                       min="-1.35" max="2.6" step="0.01" value="0"
+                       style="--slider-accent: var(--orange); --slider-thumb: var(--orange);"
+                       aria-label="Adjust planet mass relative to Earth" />
+                <div class="slider-scale"><span>0.04 M⊕</span><span>1 M⊕</span><span>400 M⊕</span></div>
+              </div>
+
+              <div class="ch5-slider-block">
+                <div class="slider-top">
+                  <label for="ch5-radius-slider"><span class="sym-r">Planet Radius (R)</span></label>
+                  <span class="mono-chalk" id="ch5-radius-val">1.00 R⊕</span>
+                </div>
+                <input type="range" class="sketch-slider" id="ch5-radius-slider"
+                       min="0.3" max="12.5" step="0.05" value="1"
+                       style="--slider-accent: var(--blue); --slider-thumb: var(--blue);"
+                       aria-label="Adjust planet radius relative to Earth" />
+                <div class="slider-scale"><span>0.3 R⊕</span><span>6 R⊕</span><span>12.5 R⊕</span></div>
+              </div>
+
+              <div class="ch5-metrics">
+                <div class="ch5-metric">
+                  <span>Orbit Speed (at 1.8 R)</span>
+                  <strong id="ch5-orbit-v">5.89 km/s</strong>
+                </div>
+                <div class="ch5-metric">
+                  <span>Escape Velocity</span>
+                  <strong id="ch5-escape-v">11.19 km/s</strong>
+                </div>
+              </div>
+
+              <button type="button" class="ink-btn ink-btn--chalk ch5-reset-btn" id="ch5-reset-btn">
+                ↺ Reset to Real Planet
+              </button>
+            </div>
+
+            <div class="ch5-insight-card" id="ch5-insight-card">
+              <div class="hand-note ch5-insight-head">Field Observation</div>
+              <p id="ch5-insight-text">
+                More <strong>mass (M)</strong> strengthens gravity directly. Larger <strong>radius (R)</strong> pushes the surface farther from the centre — weakening pull by <em>R²</em>!
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <nav class="chapter-nav" aria-label="Chapter navigation">
+          <button type="button" class="doodle-nav doodle-nav--prev" data-goto="page-4">
+            <svg viewBox="0 0 46 24" fill="none" aria-hidden="true">
+              <path d="M44 12H5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M13 4L4 12l9 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>
+              <span class="nav-sub">Chapter IV</span>
+              <span class="doodle-nav-pill">Planetary weight scale</span>
+            </span>
+          </button>
+
+          <button type="button" class="doodle-nav doodle-nav--next" data-goto="page-6">
+            <span>
+              <span class="nav-sub">Chapter VI · Finale</span>
+              <span class="doodle-nav-pill">The Universal Law</span>
+            </span>
+            <svg viewBox="0 0 46 24" fill="none" aria-hidden="true">
+              <path d="M2 12h39" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M33 4l9 8-9 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 6 — THE UNIVERSAL LAW OF GRAVITATION (Capstone Experiment)
+         ==================================================================== -->
+    <section class="chapter ch6" id="page-6" aria-labelledby="ch6-heading">
+      <div class="chapter-inner">
+        <div class="ch6-header">
+          <div class="chapter-tag">
+            <span class="tag-dot" style="background: var(--orange);" aria-hidden="true"></span>
+            <span>Ch. VI · The Grand Finale Experiment</span>
+          </div>
+          <h2 class="chapter-title" id="ch6-heading">
+            The Universal Law of <span class="hl">Gravitation</span>
+          </h2>
+          <p class="ch6-intro">
+            Newton realized the exact same rule pulls a coconut down from a palm tree <em>and</em> holds the Moon in orbit around Earth.
+            Drag any slider below to manipulate the cosmos!
+          </p>
+        </div>
+
+        <!-- Prominent Interactive Formula Hero -->
+        <div class="ch6-formula-hero sketch-card">
+          <div class="ch6-equation" role="math" aria-label="F equals G times m1 times m2 divided by r squared">
+            <span class="eq-f">F</span>
+            <span class="eq-op">=</span>
+            <button type="button" class="eq-sym eq-sym--g" data-var="G" aria-label="Highlight gravitational constant G">G</button>
+            <span class="eq-op">×</span>
+            <span class="eq-frac">
+              <span class="eq-num">
+                <button type="button" class="eq-sym eq-sym--m1" data-var="m1" aria-label="Highlight mass 1">m<sub>1</sub></button>
+                <span class="eq-op">×</span>
+                <button type="button" class="eq-sym eq-sym--m2" data-var="m2" aria-label="Highlight mass 2">m<sub>2</sub></button>
+              </span>
+              <span class="eq-bar" aria-hidden="true"></span>
+              <span class="eq-den">
+                <button type="button" class="eq-sym eq-sym--r" data-var="r" aria-label="Highlight distance r squared">r<sup>2</sup></button>
+              </span>
+            </span>
+          </div>
+
+          <div class="ch6-result-box">
+            <span class="ch6-result-k">GRAVITATIONAL FORCE (F)</span>
+            <div class="ch6-result-val" id="ch6-force-value">1.98 × 10<sup>20</sup> <small>N</small></div>
+            <div class="ch6-result-meta">
+              <span class="ch6-compare-pill" id="ch6-force-compare">1.00× baseline</span>
+              <span class="ch6-third-law hand-label">Both bodies feel this exact force!</span>
+            </div>
+          </div>
+
+          <div class="ch6-live-sub" id="ch6-live-sub">
+            F = (6.674 × 10<sup>−11</sup>) × (5.972 × 10<sup>24</sup> × 7.342 × 10<sup>22</sup>) / (3.844 × 10<sup>8</sup>)<sup>2</sup>
+          </div>
+        </div>
+
+        <!-- Presets Bar -->
+        <div class="ch6-presets" role="group" aria-label="Load real scientific scenarios">
+          <span class="hand-label ch6-presets-label">Try a real pair:</span>
+          <button type="button" class="mini-stamp is-selected" data-preset="earth-moon">Earth &amp; Moon</button>
+          <button type="button" class="mini-stamp" data-preset="earth-coconut">Earth &amp; Coconut</button>
+          <button type="button" class="mini-stamp" data-preset="sun-earth">Sun &amp; Earth</button>
+          <button type="button" class="mini-stamp" data-preset="jupiter-europa">Jupiter &amp; Europa</button>
+          <button type="button" class="mini-stamp" data-preset="two-coconuts">Two Coconuts!</button>
+        </div>
+
+        <!-- Two Celestial Bodies Live SVG Stage -->
+        <div class="ch6-stage sketch-card">
+          <svg id="ch6-stage-svg" viewBox="0 0 960 320" preserveAspectRatio="xMidYMid meet"
+               role="img" aria-label="Interactive diagram of two celestial bodies attracting each other with gravitational force arrows"></svg>
+          <div class="ch6-stage-tip" id="ch6-stage-tip">
+            Hover any formula symbol above or move a slider below — watch the force vectors respond!
+          </div>
+        </div>
+
+        <!-- 4 Interactive Sliders -->
+        <div class="ch6-sliders">
+          <div class="ch6-slider-card sketch-card" data-card="G">
+            <div class="ch6-s-head">
+              <span class="ch6-s-badge badge-g">G</span>
+              <div>
+                <h3>Gravitational Constant</h3>
+                <p class="ch6-s-unit">N·m²/kg²</p>
+              </div>
+              <output class="ch6-s-val" id="ch6-val-g">6.674 × 10⁻¹¹</output>
+            </div>
+            <input type="range" class="sketch-slider" id="ch6-slider-g"
+                   min="0" max="5" step="0.05" value="1"
+                   style="--slider-accent: var(--green); --slider-thumb: var(--green);"
+                   aria-label="Gravitational constant multiplier" />
+            <div class="ch6-s-foot">
+              <span id="ch6-note-g">1.00× real universal G₀</span>
+              <span>Set to 0 to switch gravity off!</span>
+            </div>
+          </div>
+
+          <div class="ch6-slider-card sketch-card" data-card="m1">
+            <div class="ch6-s-head">
+              <span class="ch6-s-badge badge-m1">m₁</span>
+              <div>
+                <h3>Mass of Object 1</h3>
+                <p class="ch6-s-unit">kilograms (kg)</p>
+              </div>
+              <output class="ch6-s-val" id="ch6-val-m1">5.97 × 10²⁴</output>
+            </div>
+            <input type="range" class="sketch-slider" id="ch6-slider-m1"
+                   min="0" max="30.5" step="0.05" value="24.776"
+                   style="--slider-accent: var(--orange); --slider-thumb: var(--orange);"
+                   aria-label="Mass of object 1 on logarithmic scale" />
+            <div class="ch6-s-foot">
+              <span id="ch6-note-m1">≈ 1.00 Earths</span>
+              <span>Log scale: 1 kg → 3×10³⁰ kg</span>
+            </div>
+          </div>
+
+          <div class="ch6-slider-card sketch-card" data-card="m2">
+            <div class="ch6-s-head">
+              <span class="ch6-s-badge badge-m2">m₂</span>
+              <div>
+                <h3>Mass of Object 2</h3>
+                <p class="ch6-s-unit">kilograms (kg)</p>
+              </div>
+              <output class="ch6-s-val" id="ch6-val-m2">7.34 × 10²²</output>
+            </div>
+            <input type="range" class="sketch-slider" id="ch6-slider-m2"
+                   min="0" max="30.5" step="0.05" value="22.866"
+                   style="--slider-accent: var(--yellow); --slider-thumb: var(--yellow);"
+                   aria-label="Mass of object 2 on logarithmic scale" />
+            <div class="ch6-s-foot">
+              <span id="ch6-note-m2">≈ 1.0 Moons</span>
+              <span>Doubling m₂ doubles F</span>
+            </div>
+          </div>
+
+          <div class="ch6-slider-card sketch-card" data-card="r">
+            <div class="ch6-s-head">
+              <span class="ch6-s-badge badge-r">r</span>
+              <div>
+                <h3>Centre-to-Centre Distance</h3>
+                <p class="ch6-s-unit">metres (m)</p>
+              </div>
+              <output class="ch6-s-val" id="ch6-val-r">3.84 × 10⁸</output>
+            </div>
+            <input type="range" class="sketch-slider" id="ch6-slider-r"
+                   min="0" max="11.5" step="0.02" value="8.585"
+                   style="--slider-accent: var(--blue); --slider-thumb: var(--blue);"
+                   aria-label="Distance between centres of the two objects on logarithmic scale" />
+            <div class="ch6-s-foot">
+              <span id="ch6-note-r">3.84 × 10⁵ km</span>
+              <span>2× farther → ¼ the force!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ch6-action-row">
+          <button type="button" class="ink-btn ink-btn--accent" id="ch6-reset-btn">
+            ↺ Reset to Original Values
+          </button>
+          <span class="ch6-ratio-readout" id="ch6-insight">
+            Earth &amp; Moon: gravity pulls with 1.98 × 10<sup>20</sup> N — strong enough to raise Earth’s ocean tides!
+          </span>
+        </div>
+
+        <!-- Symbol Legend -->
+        <div class="ch6-legend">
+          <div><strong class="eq-f">F</strong> — Gravitational force (Newtons, N)</div>
+          <div><strong class="badge-inline badge-g">G</strong> — Universal constant (6.674 × 10⁻¹¹ N·m²/kg²)</div>
+          <div><strong class="badge-inline badge-m1">m₁</strong> — Mass of object one (kg)</div>
+          <div><strong class="badge-inline badge-m2">m₂</strong> — Mass of object two (kg)</div>
+          <div><strong class="badge-inline badge-r">r</strong> — Distance between the <em>centres</em> of the two objects (m)</div>
+        </div>
+
+        <!-- Closing Epilogue: Possibility of Antigravity -->
+        <aside class="ch6-epilogue sketch-card">
+          <div class="ch6-epilogue-badge hand-note">Epilogue · What about Antigravity?</div>
+          <h3>Can we ever cancel gravity?</h3>
+          <p>
+            In Newton’s equation, every real mass is positive (<em>m₁, m₂ &gt; 0</em>), so <strong>F is always attractive</strong>.
+            Einstein’s General Relativity deepens the picture: mass bends spacetime itself, and falling objects simply follow the straightest paths through that curve.
+            True “antigravity” would require exotic <em>negative mass</em> — never observed — though the universe’s accelerating expansion hints at mysterious <em>dark energy</em> acting on cosmic scales.
+          </p>
+          <p class="ch6-epilogue-signoff hand-note">
+            Until someone proves otherwise… keep an eye on the coconuts overhead.
+          </p>
+        </aside>
+
+        <nav class="chapter-nav" aria-label="Chapter navigation">
+          <button type="button" class="doodle-nav doodle-nav--prev" data-goto="page-5">
+            <svg viewBox="0 0 46 24" fill="none" aria-hidden="true">
+              <path d="M44 12H5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M13 4L4 12l9 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>
+              <span class="nav-sub">Chapter V</span>
+              <span class="doodle-nav-pill">Planetary gravity chalkboard</span>
+            </span>
+          </button>
+
+          <button type="button" class="doodle-nav doodle-nav--next" data-goto="page-1">
+            <span>
+              <span class="nav-sub">Start Over</span>
+              <span class="doodle-nav-pill">Return to the Coconut Tree</span>
+            </span>
+            <svg viewBox="0 0 46 24" fill="none" aria-hidden="true">
+              <path d="M2 12h39" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M33 4l9 8-9 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modular Classic Scripts (work cleanly over both file:// and VS Code Live Server!) -->
+  <script src="js/physics-data.js"></script>
+  <script src="js/svg-art.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/ch1-coconut.js"></script>
+  <script src="js/ch2-newton.js"></script>
+  <script src="js/ch3-gravity.js"></script>
+  <script src="js/ch4-weight.js"></script>
+  <script src="js/ch5-planetary.js"></script>
+  <script src="js/ch6-universal-law.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
